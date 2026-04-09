@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowRight, Box, Car, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { products } from "@/data/products";
-import AIIdeaGenerator from "@/components/AIIdeaGenerator";
 
 const categories = [
   { id: "ornate-letters", label: "Ornate Letters", icon: Box, description: "Bold typographic sculptures for shelf & wall.", color: "from-accent/10 to-primary/5" },
@@ -40,7 +39,6 @@ const Index = () => {
                 Adu-ți povestea la viață <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            <AIIdeaGenerator />
           </div>
         </motion.div>
       </section>
