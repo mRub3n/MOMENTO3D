@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", serif;
+
+  --color-background: hsl(40 33% 96%);
+  --color-foreground: hsl(40 12% 25%);
+
+  --color-card: hsl(40 25% 93%);
+  --color-card-foreground: hsl(40 12% 25%);
+
+  --color-popover: hsl(40 25% 93%);
+  --color-popover-foreground: hsl(40 12% 25%);
+
+  --color-primary: hsl(20 100% 80%);
+  --color-primary-foreground: hsl(40 12% 20%);
+
+  --color-secondary: hsl(40 8% 82%);
+  --color-secondary-foreground: hsl(40 12% 35%);
+
+  --color-muted: hsl(40 12% 88%);
+  --color-muted-foreground: hsl(40 8% 50%);
+
+  --color-accent: hsl(15 60% 55%);
+  --color-accent-foreground: hsl(40 33% 96%);
+
+  --color-destructive: hsl(0 65% 55%);
+  --color-destructive-foreground: hsl(40 33% 96%);
+
+  --color-border: hsl(40 12% 85%);
+  --color-input: hsl(40 12% 85%);
+  --color-ring: hsl(20 100% 80%);
+
+  --radius-lg: 1rem;
+  --radius-md: calc(1rem - 2px);
+  --radius-sm: calc(1rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-scale-in: scale-in 0.4s ease-out forwards;
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@utility glass {
+  @apply bg-card/60 backdrop-blur-xl border border-border/50;
+}
+
+@utility glass-strong {
+  @apply bg-card/80 backdrop-blur-2xl border border-border/60;
+}
+
+@utility text-gradient-warm {
+  @apply bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent;
+}
+
