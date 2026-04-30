@@ -59,12 +59,15 @@ export default function ProductTable() {
             {products.map((product) => (
               <TableRow 
                 key={product.id} 
-                className="group cursor-pointer hover:bg-muted/20 border-border/50 transition-colors"
+                className="group cursor-pointer hover:bg-muted/20 border-border/50 transition-colors focus-visible:outline-none focus-visible:bg-muted/20"
                 onClick={() => setSelectedProduct(product)}
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProduct(product); } }}
+                aria-label={`Select ${product.name}`}
               >
                 <TableCell>
                   <div className="w-12 h-12 rounded-xl bg-muted/50 flex items-center justify-center border border-border/30 group-hover:border-accent/30 transition-colors">
-                    <Box className="h-6 w-6 text-muted-foreground/40 group-hover:text-accent/50 transition-colors" />
+                    <Box className="h-6 w-6 text-muted-foreground/40 group-hover:text-accent/50 transition-colors" aria-hidden="true" />
                   </div>
                 </TableCell>
                 <TableCell className="font-medium">
@@ -77,13 +80,13 @@ export default function ProductTable() {
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-1 font-mono text-sm text-accent">
-                    <DollarSign className="h-3 w-3" />
+                    <DollarSign className="h-3 w-3" aria-hidden="true" />
                     {product.basePrice}
                   </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-3 w-3" aria-hidden="true" />
                     {product.printTime}h
                   </div>
                 </TableCell>
@@ -93,8 +96,8 @@ export default function ProductTable() {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-accent/10 hover:text-accent">
-                    <Settings2 className="h-4 w-4" />
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-accent/10 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent" aria-label={`Settings for ${product.name}`}>
+                    <Settings2 className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 </TableCell>
               </TableRow>
@@ -110,7 +113,7 @@ export default function ProductTable() {
               <SheetHeader className="p-6 border-b border-border/50">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="p-2 rounded-xl bg-accent/10">
-                    <Settings2 className="h-5 w-5 text-accent" />
+                    <Settings2 className="h-5 w-5 text-accent" aria-hidden="true" />
                   </div>
                   <div>
                     <SheetTitle className="font-display text-xl">Edit Model</SheetTitle>
@@ -125,9 +128,9 @@ export default function ProductTable() {
                 {/* Asset Upload */}
                 <div className="space-y-3">
                   <Label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-mono">3D Asset File</Label>
-                  <div className="border-2 border-dashed border-border/50 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 hover:border-accent/40 hover:bg-accent/5 transition-all cursor-pointer group">
+                  <div className="border-2 border-dashed border-border/50 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 hover:border-accent/40 hover:bg-accent/5 transition-all cursor-pointer group focus-within:ring-2 focus-within:ring-accent" tabIndex={0}>
                     <div className="p-3 rounded-full bg-muted/50 group-hover:bg-accent/10 transition-colors">
-                      <Upload className="h-5 w-5 text-muted-foreground group-hover:text-accent transition-colors" />
+                      <Upload className="h-5 w-5 text-muted-foreground group-hover:text-accent transition-colors" aria-hidden="true" />
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-medium">Drop STL or OBJ file</p>

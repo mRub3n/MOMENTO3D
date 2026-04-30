@@ -1,11 +1,15 @@
-export type EditableNodeType = "color" | "text" | "toggle";
+export type EditableNodeType = "color" | "text" | "toggle" | "slider" | "select";
 
 export interface EditableNode {
   name: string;
   label: string;
   type: EditableNodeType;
-  defaultValue: string | boolean;
+  defaultValue: string | boolean | number;
   options?: string[];
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
 }
 
 export type ProductStatus = "Draft" | "Active" | "Out of Material";
@@ -17,6 +21,7 @@ export interface Product {
   categoryLabel: string;
   basePrice: number;
   image: string;
+  modelUrl?: string;
   description: string;
   editableNodes: EditableNode[];
   printTime?: number; // in hours
@@ -46,6 +51,49 @@ export const colorOptions = [
 ];
 
 export const products: Product[] = [
+  {
+    id: "capac-volkswagen",
+    name: "Capac Volkswagen",
+    category: "auto-custom",
+    categoryLabel: "Auto Custom",
+    basePrice: 35,
+    image: "/placeholder.svg",
+    modelUrl: "/models/capac-volkswagen.glb",
+    description: "Custom 3D-printed Volkswagen hub cap with premium finish options.",
+    printTime: 3.5,
+    status: "Active",
+    parametricLimits: { minHeight: 5, maxHeight: 20 },
+    editableNodes: [
+      { name: "body_color", label: "Body Color", type: "color", defaultValue: "#C8B8A6", options: colorOptions.map(String) },
+      { name: "scale", label: "Scale", type: "slider", defaultValue: 100, min: 50, max: 150, step: 5, unit: "%" },
+      { name: "material", label: "Material", type: "select", defaultValue: "matte", options: ["Matte Linen", "Silk Terracotta", "Linen Apricot"] },
+      { name: "label_text", label: "Custom Text", type: "text", defaultValue: "" },
+      { name: "glossy", label: "Glossy Finish", type: "toggle", defaultValue: false },
+    ],
+  },
+  {
+    id: "brelog-customizabil",
+    name: "Breloc Customizabil",
+    category: "home-decor",
+    categoryLabel: "Home Decor",
+    basePrice: 15,
+    image: "/placeholder.svg",
+    modelUrl: "/models/brelog_customizabil_001.glb",
+    description: "Breloc personalizat cu text 3D gravat — perfect pentru cadou sau uz personal.",
+    printTime: 1.5,
+    status: "Active",
+    parametricLimits: { minHeight: 5, maxHeight: 20 },
+    editableNodes: [
+      { name: "scale_x", label: "Scale X", type: "slider", defaultValue: 1, min: 0.5, max: 2, step: 0.05, unit: "×" },
+      { name: "scale_y", label: "Scale Y", type: "slider", defaultValue: 1, min: 0.5, max: 2, step: 0.05, unit: "×" },
+      { name: "scale_z", label: "Scale Z", type: "slider", defaultValue: 1, min: 0.5, max: 2, step: 0.05, unit: "×" },
+      { name: "custom_text", label: "Custom Text", type: "text", defaultValue: "MOMENTO" },
+      { name: "text_size", label: "Text Size", type: "slider", defaultValue: 4, min: 1, max: 10, step: 0.5, unit: "mm" },
+      { name: "text_depth", label: "Text Depth", type: "slider", defaultValue: 1.5, min: 0.5, max: 5, step: 0.25, unit: "mm" },
+      { name: "body_color", label: "Body Color", type: "color", defaultValue: "#C8B8A6", options: colorOptions.map(String) },
+      { name: "text_color", label: "Text Color", type: "color", defaultValue: "#264653", options: colorOptions.map(String) },
+    ],
+  },
   {
     id: "letter-a",
     name: "Letter A — Monumental",
@@ -151,3 +199,4 @@ export function calculatePrice(basePrice: number, sizeCm: number, materialId: st
   const sizeMultiplier = 0.5 + (sizeCm - 10) / 40 * 1.5;
   return Math.round(basePrice * sizeMultiplier * material.priceMultiplier);
 }
+

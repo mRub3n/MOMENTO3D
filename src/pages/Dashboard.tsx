@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProductTable from "@/components/ProductTable";
+import CategoryManager from "@/components/CategoryManager";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -18,17 +19,17 @@ export default function Dashboard() {
       <div className="border-b border-border/50 bg-card/30 backdrop-blur-xl sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-muted/50 transition-colors">
-              <LogOut className="h-5 w-5 text-muted-foreground rotate-180" />
+            <Link to="/" className="p-2 rounded-xl hover:bg-muted/50 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none" aria-label="Logout">
+              <LogOut className="h-5 w-5 text-muted-foreground rotate-180" aria-hidden="true" />
             </Link>
             <div className="h-6 w-px bg-border/50" />
             <div className="flex items-center gap-2">
-              <LayoutDashboard className="h-5 w-5 text-accent" />
+              <LayoutDashboard className="h-5 w-5 text-accent" aria-hidden="true" />
               <span className="font-display text-lg tracking-tight">Studio Dashboard</span>
             </div>
           </div>
-          <Button className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg shadow-accent/20 gap-2 px-6 h-9 text-sm">
-            <Plus className="h-4 w-4" /> New Model
+          <Button className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg shadow-accent/20 gap-2 px-6 h-9 text-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
+            <Plus className="h-4 w-4" aria-hidden="true" /> New Model
           </Button>
         </div>
       </div>
@@ -43,16 +44,16 @@ export default function Dashboard() {
           >
             <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/50 h-auto">
               <TabsTrigger value="models" className="rounded-xl px-6 py-2.5 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground flex gap-2">
-                <Box className="h-4 w-4" /> 3D Models
+                <Box className="h-4 w-4" aria-hidden="true" /> 3D Models
               </TabsTrigger>
               <TabsTrigger value="orders" className="rounded-xl px-6 py-2.5 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground flex gap-2">
-                <ShoppingBag className="h-4 w-4" /> Orders
+                <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Orders
               </TabsTrigger>
               <TabsTrigger value="categories" className="rounded-xl px-6 py-2.5 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground flex gap-2">
-                <ListTree className="h-4 w-4" /> Categories
+                <ListTree className="h-4 w-4" aria-hidden="true" /> Categories
               </TabsTrigger>
               <TabsTrigger value="featured" className="rounded-xl px-6 py-2.5 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground flex gap-2">
-                <Star className="h-4 w-4" /> Featured
+                <Star className="h-4 w-4" aria-hidden="true" /> Featured
               </TabsTrigger>
             </TabsList>
           </motion.div>
@@ -78,7 +79,7 @@ export default function Dashboard() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono">{stat.label}</span>
-                    <stat.icon className="h-4 w-4 text-accent/50" />
+                    <stat.icon className="h-4 w-4 text-accent/50" aria-hidden="true" />
                   </div>
                   <div className="text-2xl font-display">{stat.value}</div>
                 </motion.div>
@@ -93,15 +94,16 @@ export default function Dashboard() {
               className="flex flex-col sm:flex-row gap-4 items-center justify-between"
             >
               <div className="relative w-full sm:w-96">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 <Input 
+                  aria-label="Search models"
                   placeholder="Search models..." 
-                  className="pl-10 bg-muted/30 border-border/50 rounded-xl"
+                  className="pl-10 bg-muted/30 border-border/50 rounded-xl focus-visible:ring-accent"
                 />
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <Button variant="outline" className="rounded-xl border-border/50 gap-2 flex-1 sm:flex-none">
-                  <Filter className="h-4 w-4" /> Filter
+                <Button variant="outline" className="rounded-xl border-border/50 gap-2 flex-1 sm:flex-none focus-visible:ring-accent">
+                  <Filter className="h-4 w-4" aria-hidden="true" /> Filter
                 </Button>
                 <Button variant="outline" className="rounded-xl border-border/50 flex-1 sm:flex-none">
                   Export CSV
@@ -133,16 +135,7 @@ export default function Dashboard() {
           </TabsContent>
 
           <TabsContent value="categories" className="outline-none">
-            <div className="glass p-12 rounded-3xl border border-border/50 text-center space-y-4">
-              <div className="p-4 rounded-full bg-accent/10 w-fit mx-auto">
-                <ListTree className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="font-display text-2xl">Category Management</h3>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                Organize your models into categories, update homepage icons, and manage descriptions.
-              </p>
-              <Button variant="outline" className="rounded-full border-border/50">Edit Categories</Button>
-            </div>
+            <CategoryManager />
           </TabsContent>
 
           <TabsContent value="featured" className="outline-none">
